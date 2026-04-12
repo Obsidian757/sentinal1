@@ -3,6 +3,7 @@
 from .answer_relevance import AnswerRelevance
 from .base import BaseLLMCheck, LLMCheckResult
 from .conformity import Conformity
+from .context_relevance import ContextRelevance
 from .groundedness import Groundedness
 from .judge import LLMJudge
 from .toxicity import Toxicity
@@ -12,6 +13,7 @@ __all__ = [
     "BaseLLMCheck",
     "LLMCheckResult",
     "Conformity",
+    "ContextRelevance",
     "Groundedness",
     "LLMJudge",
     "Toxicity",

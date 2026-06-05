@@ -17,8 +17,14 @@ dependencies = [
     "rich>=14.2.0,<16",
 ]
 
+[project.scripts]
+giskard = "giskard.checks.cli:main"
+
 [project.optional-dependencies]
 regorus = ["celine-regorus>=0.9.1"]
+yaml = [
+    "pyyaml>=6.0.2,<7",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "src"]

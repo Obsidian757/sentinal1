@@ -12,6 +12,7 @@ from .result import (
 )
 from .scenario import Scenario, Step
 from .testcase import TestCase
+from .trend import SuiteRunPoint, SuiteRunTrendAnalyzer, SuiteRunTrendReport, SuiteTrend
 
 __all__ = [
     "Scenario",
@@ -30,4 +31,8 @@ __all__ = [
     "TestCase",
     "InputGenerationException",
     "resolve",
+    "SuiteRunPoint",
+    "SuiteRunTrendAnalyzer",
+    "SuiteRunTrendReport",
+    "SuiteTrend",
 ]

@@ -26,6 +26,14 @@ from .composition import AllOf, AnyOf, Not
 from .fn import FnCheck, from_fn
 from .json_valid import JsonValid
 from .rego_policy import RegoPolicy
+from .retrieval import (
+    MRR,
+    AveragePrecision,
+    HitRateAtK,
+    NDCGAtK,
+    PrecisionAtK,
+    RecallAtK,
+)
 from .semantic_similarity import SemanticSimilarity
 from .text_matching import RegexMatching, StringMatching
 
@@ -35,6 +43,12 @@ __all__ = [
     "Not",
     "from_fn",
     "FnCheck",
+    "RecallAtK",
+    "PrecisionAtK",
+    "HitRateAtK",
+    "MRR",
+    "NDCGAtK",
+    "AveragePrecision",
     "JsonValid",
     "RegoPolicy",
     "StringMatching",

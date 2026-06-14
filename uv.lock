@@ -939,6 +939,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+local-embeddings = [
+    { name = "sentence-transformers" },
+]
 regorus = [
     { name = "celine-regorus" },
 ]
@@ -955,8 +958,9 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "regex", specifier = ">=2026.1.15" },
     { name = "rich", specifier = ">=14.2.0,<16" },
+    { name = "sentence-transformers", marker = "extra == 'local-embeddings'", specifier = ">=2.0,<4" },
 ]
-provides-extras = ["regorus"]
+provides-extras = ["local-embeddings", "regorus"]
 
 [[package]]
 name = "giskard-core"

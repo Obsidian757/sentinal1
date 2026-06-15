@@ -3,9 +3,10 @@ import time
 from contextlib import nullcontext
 
 import pytest
-from giskard.checks import Equals, Scenario, Suite
+from giskard.checks import CheckResult, Equals, Scenario, Suite
 from giskard.checks.core.result import GroupedSuiteResult, GroupStats, ScenarioStatus
 from giskard.checks.scenarios.suite import _OverallOnly, _SuiteProgress
+from rich.console import Console
 from rich.progress import MofNCompleteColumn, Progress
 from rich.text import Text
 
@@ -29,6 +30,19 @@ def sut3():
 def identity_sut():
     return lambda inputs: inputs
 
+
+def test_check_result_console_uses_direct_check_name():
+    result = CheckResult.failure(
+        message="boom",
+        check_name="MyCheck",
+    )
+    console = Console(record=True, width=120)
+
+    console.print(result)
+
+    output = console.export_text()
+    assert "MyCheck" in output
+    assert "Unnamed check" not in output
 
 @pytest.mark.asyncio
 async def test_suite_target_precedence(sut1, sut2):
@@ -186,7 +200,6 @@ async def test_suite_parallel_preserves_result_order():
 @pytest.mark.asyncio
 async def test_suite_parallel_runs_concurrently():
     sleep_s = 0.06
-    n = 3
 
     async def delayed_identity(inputs):
         await asyncio.sleep(sleep_s)
@@ -197,12 +210,15 @@ async def test_suite_parallel_runs_concurrently():
     suite.append(Scenario("b").interact("b"))
     suite.append(Scenario("c").interact("c"))
 
-    start = time.perf_counter()
-    await suite.run(parallel=True)
-    parallel_duration = time.perf_counter() - start
+    serial_start = time.perf_counter()
+    await suite.run(verbose=False)
+    serial_duration = time.perf_counter() - serial_start
 
-    # Must complete faster than running all scenarios serially
-    assert parallel_duration < sleep_s * n
+    parallel_start = time.perf_counter()
+    await suite.run(parallel=True, verbose=False)
+    parallel_duration = time.perf_counter() - parallel_start
+
+    assert parallel_duration < serial_duration
 
 
 @pytest.mark.asyncio
